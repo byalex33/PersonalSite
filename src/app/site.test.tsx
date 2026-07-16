@@ -40,15 +40,22 @@ describe('site pages', () => {
     );
   });
 
-  it('features AvTLDR on the independent work page', () => {
+  it('features the selected projects on the independent work page', () => {
     render(<WorkPage />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'work' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'AvTLDR' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Winmux' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Smelted.dev' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Visit AvTLDR' })).toHaveAttribute(
       'href',
       'https://www.avtldr.news/',
     );
+    expect(screen.getByRole('link', { name: 'Visit Smelted.dev' })).toHaveAttribute(
+      'href',
+      'https://smelted.dev/',
+    );
+    expect(screen.getByText('Description coming soon.')).toBeInTheDocument();
     expect(screen.queryByText(/builtbybit/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /store/i })).not.toBeInTheDocument();
   });

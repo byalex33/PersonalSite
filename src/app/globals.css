@@ -146,7 +146,7 @@ a:hover {
   margin-top: 2rem;
 }
 
-.avtldr-card-link {
+.project-card-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -156,7 +156,7 @@ a:hover {
   text-decoration: none;
 }
 
-.avtldr-card-link:hover {
+.project-card-link:hover {
   color: var(--accent);
 }
 
