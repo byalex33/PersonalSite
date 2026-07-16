@@ -42,7 +42,12 @@ export default function WorkPage() {
 
       <div className="work-grid">
         {projects.map((project) => (
-          <GlowCard key={project.name} glowColor={project.glowColor}>
+          <GlowCard
+            key={project.name}
+            className="work-card"
+            customSize
+            glowColor={project.glowColor}
+          >
             <div className="relative z-10 flex h-full flex-col items-start justify-between">
               <div>
                 <div className="mb-7 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-zinc-400">
