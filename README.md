@@ -1,117 +1,76 @@
-# Alex's Portfolio 🚀
+# Alex's Portfolio
 
-[![React](https://img.shields.io/badge/React-19.0.0-61DAFB?style=flat-square&logo=react)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.4.7-0055FF?style=flat-square&logo=framer)](https://www.framer.com/motion/)
-[![License](https://img.shields.io/badge/License-All_Rights_Reserved-red.svg)]()
+A small, accessible portfolio built with Next.js, React, TypeScript, Tailwind CSS, and a shadcn-compatible component structure. The site is designed for deployment on Vercel and is statically prerendered for fast delivery and reliable indexing.
 
-> A modern, responsive portfolio website showcasing my work and experience as a Full Stack Developer.
+## Features
 
-![Portfolio Preview](public/android-chrome-512x512.png)
+- Next.js App Router with static page generation
+- Tailwind CSS 4 and shadcn-compatible UI components
+- Responsive, keyboard-accessible interface
+- Reduced-motion support
+- Per-page metadata, canonical URLs, Open Graph, and structured data
+- Generated sitemap, robots file, and web app manifest
+- Privacy-aware Swetrix analytics with Do Not Track support
+- Content Security Policy and baseline security headers
+- Vitest, Testing Library, and axe accessibility checks
 
-## ✨ Features
+## Local development
 
-- 🎨 Modern, minimalist design
-- 🌓 Dark theme with custom accent colors
-- 🔄 Smooth page transitions and animations
-- 📱 Fully responsive layout
-- 💼 Project showcase with live demos
-- 🛍️ Store with purchasable products
-- 🤝 Client work portfolio
-- 📬 Contact information
-- 📊 Analytics integration with Swetrix
+Requirements:
 
-## 🛠️ Built With
-
-- **Frontend Framework**: React 19.0.0
-- **Language**: TypeScript 4.9.5
-- **Routing**: React Router DOM 7.2.0
-- **Animations**: Framer Motion 12.4.7
-- **Analytics**: Swetrix 3.7.0
-- **Styling**: Custom CSS with CSS Variables
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v18 or higher)
+- Node.js 20.19 or newer
 - npm
 
-### Installation
+Install and run the development server:
 
-1. Clone the repository
-```bash
-git clone https://github.com/developedbyalex/byalex.gg.git
-```
-
-2. Navigate to the project directory
-```bash
-cd byalex.gg
-```
-
-3. Install dependencies
 ```bash
 npm install
-```
-
-4. Start the development server
-```bash
 npm run dev
 ```
 
-The site will be available at `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000).
 
-## 📦 Project Structure
+## Quality checks
 
-```
-byalex.gg/
-├── public/              # Static files and assets
-├── src/                 # Source code
-│   ├── pages/          # Page components (Home, Work, Store, Contact)
-│   ├── components/     # Reusable components
-│   ├── styles/         # CSS files
-│   ├── App.tsx         # Main app component
-│   └── index.tsx       # Entry point
-└── package.json        # Dependencies and scripts
-```
+Run the complete local verification suite:
 
-## 🎨 Customization
-
-The site uses CSS variables for easy customization. Main colors and themes can be modified in `src/App.css`:
-
-```css
-:root {
-  --text-color: #ffffff;
-  --bg-color: #09090b;
-  --highlight-color: #ff00bf;
-  --highlight-color-dim: rgba(255, 0, 179, 0.6);
-  /* ... other variables */
-}
-```
-
-## 📱 Responsive Design
-
-The site is fully responsive and optimized for:
-- 📱 Mobile devices
-- 💻 Tablets
-- 🖥️ Desktop screens
-- 📺 Large displays
-
-## 🚀 Deployment
-
-Build the project for production:
 ```bash
+npm run check
+```
+
+Individual commands are also available:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
 npm run build
 ```
 
-The build files will be in the `build/` directory, ready for deployment to your preferred hosting platform.
+## Project structure
 
-## 📝 License
+```text
+src/
+├── app/
+│   ├── contact/       Contact page
+│   ├── privacy/       Privacy notice
+│   ├── layout.tsx     Shared layout and site metadata
+│   ├── not-found.tsx  Custom 404 page
+│   └── page.tsx       Home page
+├── components/
+│   └── ui/             Reusable shadcn-style UI components
+└── lib/                Shared component utilities
+```
 
-All rights reserved © Alex
+The `@/*` alias resolves to `src/*`, so the standard shadcn component import path
+`@/components/ui/...` maps to `src/components/ui/...` in this project. New shadcn
+components should be added there.
 
-## 🤝 Contact
+## Deploying to Vercel
 
-- Website: [byalex.gg](https://byalex.gg)
-- Discord: [@DevelopedByAlex](https://discord.gg/QWN9ZqJd)
-- Twitter: [@ByAlexDotGG](https://x.com/byalexdotgg)
+1. Import the repository into Vercel.
+2. Keep the detected framework preset as **Next.js**.
+3. Use the default build command, `npm run build`.
+4. Add the custom domain in the Vercel project settings after the first successful deployment.
+
+No additional Vercel configuration or environment variables are required for the current site.
